@@ -5,32 +5,32 @@
 class Hlix < Formula
   desc "Command-line interface for the hlix control plane"
   homepage "https://hlix.ai"
-  version "2.5.1"
+  version "2.6.0"
   license :cannot_represent
 
   bottle do
-    root_url "https://github.com/hlix-ai/homebrew-tap/releases/download/cli-v2.5.1"
-    sha256                               arm64_sequoia: "4c56f884a287a0e29f5ce802c535875529118a391200211b762c8b49714b5709"
-    sha256 cellar: :any_skip_relocation, sequoia:       "a228deb2f37a3158d39455f4e58a5ab9806877c78d1ac5464c185528f86996a7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0192b434b994291ee7c167f86f533c6c9cd5e59f1add1416cd0b066b2d19f397"
+    root_url "https://github.com/hlix-ai/homebrew-tap/releases/download/cli-v2.6.0"
+    sha256                               arm64_sequoia: "245574dbce334131e4cbcd1dedde107668df7ec887659675133ae6ff33d76276"
+    sha256 cellar: :any_skip_relocation, sequoia:       "7fb9620a0f4f788650424242722adb2850f6229ccd6039ad6aa2d16c5ed42136"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c79b07f8227798172e53f2d5663888e82b319f264ee510b176ae49de64132564"
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/hlix-ai/homebrew-tap/releases/download/cli-v2.5.1/hlix-2.5.1-darwin-arm64.tar.gz"
-      sha256 "a255ecc90248b5a043a3f80a46027bf5ffa5e8e2533122dcb19fbd2d55f16f41"
+      url "https://github.com/hlix-ai/homebrew-tap/releases/download/cli-v2.6.0/hlix-2.6.0-darwin-arm64.tar.gz"
+      sha256 "9a936e425b77f210742ca3b8796d941cbb8c7ec80a3a4bf575e405fff04efc2d"
     end
     on_intel do
-      url "https://github.com/hlix-ai/homebrew-tap/releases/download/cli-v2.5.1/hlix-2.5.1-darwin-x64.tar.gz"
-      sha256 "92e084e4aeb47e0c6e79837024118d5578d76ad3822bad1cb4bb31d9a058bab9"
+      url "https://github.com/hlix-ai/homebrew-tap/releases/download/cli-v2.6.0/hlix-2.6.0-darwin-x64.tar.gz"
+      sha256 "5bdd2c1ad8fb015ea3dcb2b68d469e5f85acdef16324576fdef14c5bdc9e0647"
     end
   end
   on_linux do
     depends_on arch: :x86_64
 
     on_intel do
-      url "https://github.com/hlix-ai/homebrew-tap/releases/download/cli-v2.5.1/hlix-2.5.1-linux-x64.tar.gz"
-      sha256 "3bec08b40274b9eb4a2d5e5ede7095bb5df49da1a29cd503b2b253f5f9ed2de0"
+      url "https://github.com/hlix-ai/homebrew-tap/releases/download/cli-v2.6.0/hlix-2.6.0-linux-x64.tar.gz"
+      sha256 "7d8173b4e339e9f693c0eab98417df55171ccfe49b511c412374ec788aeaee07"
     end
   end
 
