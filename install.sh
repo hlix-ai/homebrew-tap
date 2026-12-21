@@ -45,7 +45,15 @@ fi
 [ -n "${HOME:-}" ] || fail "HOME is not set"
 
 if command -v curl >/dev/null 2>&1; then
-  fetch() { curl -fsSL --retry 3 -o "$2" "$1"; }
+  fetch() {
+    # With --retry, macOS curl can print a transfer error and still exit zero.
+    # Require a complete response after redirects, with no error alongside it.
+    status=$(curl -q -sSL --retry 3 -o "$2" -w '%{response_code}' "$1" 2>&1) || return 1
+    case "$1" in
+      file://*) [ "$status" = 000 ] ;;
+      *) [ "$status" = 200 ] ;;
+    esac
+  }
 elif command -v wget >/dev/null 2>&1; then
   fetch() { wget -q -O "$2" "$1"; }
 else
@@ -163,7 +171,11 @@ if [ -n "$others" ]; then
   done < "$tmp/others"
 fi
 
-if [ -x "$target" ] && [ "$("$target" --version 2>/dev/null || true)" = "$version" ]; then
+# The CLI is replaced first and the receipt last. Finish an interrupted upgrade
+# and restore a missing helper on releases that shipped its notices.
+if [ -x "$target" ] && [ "$("$target" --version 2>/dev/null || true)" = "$version" ] &&
+  grep -Fq "\"version\":\"$version\"" "$share/install.json" 2>/dev/null &&
+  { [ ! -f "$share/THIRD_PARTY_NOTICES.device-link" ] || [ -x "$dir/$name-device-link" ]; }; then
   printf '%s %s is already installed at %s\n' "$name" "$version" "$target"
   exit 0
 fi
@@ -191,6 +203,15 @@ mv -f "$staged" "$target"
 staged=""
 mkdir -p "$share"
 cp "$tmp/$folder/LICENSE" "$tmp/$folder/THIRD_PARTY_NOTICES" "$share/"
+# The device link program `hlix device connect` runs as this device's service goes beside hlix, where hlix looks for it.
+if [ -f "$tmp/$folder/$name-device-link" ]; then
+  staged="$dir/.$name-device-link.$$"
+  cp "$tmp/$folder/$name-device-link" "$staged"
+  chmod 755 "$staged"
+  mv -f "$staged" "$dir/$name-device-link"
+  staged=""
+  cp "$tmp/$folder/THIRD_PARTY_NOTICES.device-link" "$share/"
+fi
 # How hlix knows this copy came from here (hlix status, hlix uninstall).
 printf '{"channel":"installer","path":"%s","version":"%s"}\n' "$target" "$version" > "$share/install.json"
 
